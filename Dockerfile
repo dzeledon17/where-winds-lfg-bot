@@ -1,0 +1,12 @@
+# Imagen ligera de Node. Railway puede usar esto o autodetectar Node.
+FROM node:20-slim
+
+# better-sqlite3 necesita herramientas de compilación al instalar.
+RUN apt-get update && apt-get install -y python3 make g++ && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci --omit=dev
+COPY . .
+
+CMD ["node", "src/index.js"]
